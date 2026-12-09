@@ -59,7 +59,7 @@ Légende : ✅ fait · 🟡 à faire avec toi · ⬜ plus tard (option)
 | 5.1 | `INSTALLER.bat` : installe Python si absent, les dépendances, et un raccourci sur le Bureau | ✅ |
 | 5.2 | Raccourci « Excel vers Garmin » sur le Bureau (pas de fenêtre noire) | ✅ |
 | 5.3 | Fichiers modèles : plan complet et séance unique | ✅ |
-| 5.4 | Guide utilisateur `LISEZMOI.md` | ✅ |
+| 5.4 | Guide utilisateur `README.md` | ✅ |
 
 ## Phase 6 — Recette avec toi 🟡
 | # | Tâche | État |
