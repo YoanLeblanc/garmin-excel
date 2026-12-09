@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers Excel personnels (plans d'entraînement) : jamais dans le dépôt.
+# Seuls les modèles génériques du dossier « modeles » sont versionnés.
+*.xlsx
+*.xlsm
+*.xls
+~$*
+!modeles/
+!modeles/modele_planning.xlsx
+!modeles/modele_une_seance.xlsx
