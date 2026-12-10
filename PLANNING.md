@@ -60,6 +60,8 @@ Légende : ✅ fait · 🟡 à faire avec toi · ⬜ plus tard (option)
 | 5.2 | Raccourci « Excel vers Garmin » sur le Bureau (pas de fenêtre noire) | ✅ |
 | 5.3 | Fichiers modèles : plan complet et séance unique | ✅ |
 | 5.4 | Guide utilisateur `README.md` | ✅ |
+| 5.5 | Version Mac : `INSTALLER.command` (installe Python officiel si besoin) et appli « Excel vers Garmin » sur le Bureau | ✅ |
+| 5.6 | **Tester l'installation sur un vrai Mac** (pas de Mac disponible pour le développement) | 🟡 |
 
 ## Phase 6 — Recette avec toi 🟡
 | # | Tâche | État |

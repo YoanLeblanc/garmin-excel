@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -22,8 +23,12 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 
 
 def app_dir() -> Path:
-    base = os.environ.get("APPDATA") or str(Path.home())
-    d = Path(base) / "ExcelVersGarmin"
+    """Dossier des réglages : %APPDATA% (Windows), ~/Library/Application Support (Mac)."""
+    if sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("APPDATA") or Path.home())
+    d = base / "ExcelVersGarmin"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

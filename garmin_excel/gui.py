@@ -17,6 +17,9 @@ from .garmin import (JOURS, TOLERANCE_ALLURE_S, GarminService, app_dir, friendly
 from .seance import describe_session, fmt_duration
 
 TITLE = "Excel vers Garmin"
+IS_MAC = sys.platform == "darwin"
+FONT = "Helvetica Neue" if IS_MAC else "Segoe UI"
+SIZE = 13 if IS_MAC else 10  # le Mac compte les tailles de police plus petites
 DEFAULT_DAYS = {1: 1, 2: 3, 3: 6}  # mardi, jeudi, dimanche
 CHECK, UNCHECK = "☑", "☐"
 
@@ -81,13 +84,14 @@ class App:
         h = min(780, root.winfo_screenheight() - 80)
         root.geometry(f"{w}x{h}+{max((root.winfo_screenwidth() - w) // 2, 0)}+10")
         root.minsize(760, 520)
-        try:
-            ttk.Style().theme_use("vista")
-        except tk.TclError:
-            pass
+        if not IS_MAC:  # sur Mac, le thème natif « aqua » est déjà le bon
+            try:
+                ttk.Style().theme_use("vista")
+            except tk.TclError:
+                pass
         style = ttk.Style()
-        style.configure("Big.TButton", font=("Segoe UI", 11, "bold"), padding=8)
-        style.configure("Step.TLabel", font=("Segoe UI", 11, "bold"))
+        style.configure("Big.TButton", font=(FONT, SIZE + 1, "bold"), padding=8)
+        style.configure("Step.TLabel", font=(FONT, SIZE + 1, "bold"))
 
         main = ttk.Frame(root, padding=12)
         main.pack(fill="both", expand=True)
@@ -145,12 +149,14 @@ class App:
 
         right = ttk.Frame(mid)
         ttk.Label(right, text="Ce qui sera sur la montre :").pack(anchor="w")
-        self.detail = tk.Text(right, wrap="word", width=40, font=("Segoe UI", 10),
-                              relief="flat", background="#f7f7f7", padx=8, pady=6)
+        # Couleurs fixées : lisible aussi quand le Mac est en mode sombre.
+        self.detail = tk.Text(right, wrap="word", width=40, font=(FONT, SIZE),
+                              relief="flat", background="#f7f7f7", foreground="#111111",
+                              padx=8, pady=6)
         self.detail.pack(fill="both", expand=True)
         self.detail.tag_configure("warn", foreground="#b00020")
         self.detail.tag_configure("muted", foreground="#666")
-        self.detail.tag_configure("bold", font=("Segoe UI", 10, "bold"))
+        self.detail.tag_configure("bold", font=(FONT, SIZE, "bold"))
         self.detail.configure(state="disabled")
         mid.add(right, weight=2)
 
